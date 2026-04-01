@@ -1,0 +1,51 @@
+{
+  "name": "axios-mini",
+  "version": "1.0.0",
+  "description": "Lightweight drop-in replacement for Axios with the same API but much smaller size",
+  "main": "index.js",
+  "module": "index.js",
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "require": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --experimental-vm-modules test/test.js 2>/dev/null || node test/test.js",
+    "size": "node -e \"const fs=require('fs');const z=require('zlib');const b=Buffer.from(JSON.stringify(require('.')));z.gzip(b,(e,r)=>console.log('Approx gzipped size:',r.length,'bytes'));\""
+  },
+  "keywords": [
+    "http",
+    "axios",
+    "fetch",
+    "ajax",
+    "xhr",
+    "lite",
+    "request",
+    "client"
+  ],
+  "author": "Dheeraj TP",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dheerajtp/axios-mini.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dheerajtp/axios-mini/issues"
+  },
+  "homepage": "https://github.com/dheerajtp/axios-mini#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
